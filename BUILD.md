@@ -11,9 +11,10 @@ mkdir -p "$OUT/tmp"
 export TMPDIR="$OUT/tmp/" npm_config_cache="$OUT/npm" CLANG_MODULE_CACHE_PATH="$OUT/modules"
 python3 prepare.py "$ENGINE" "$OUT/src"
 (cd "$OUT/src/apps/studio-web" && npm install && npm run build:medical && npm run test:human)
-cmake -S "$OUT/src" -B "$OUT/build" -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_BUILD_TYPE=Debug -DAIVERSE_BUILD_MEDICAL_SDK=ON -DAIVERSE_BUILD_TESTS=ON
+MAP="-ffile-prefix-map=$(cd "$OUT/src" && pwd -P)=. -ffile-prefix-map=$(cd "$OUT" && pwd -P)/build=build -ffile-prefix-map=$HOME=home"
+cmake -S "$OUT/src" -B "$OUT/build" -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS="$MAP" -DCMAKE_CXX_FLAGS="$MAP" -DCMAKE_OBJCXX_FLAGS="$MAP" -DAIVERSE_BUILD_MEDICAL_SDK=ON -DAIVERSE_BUILD_TESTS=ON
 cmake --build "$OUT/build" --target medical_sdk_package aiverse_hospital_test --parallel 6
 ctest --test-dir "$OUT/build" -R '^medical_hospital$' --output-on-failure
 ```
 
-The build produces MedicalSDK.zip. The published 1.5.2 archive preserves the original signed module. A fresh build can differ. Keep [BodyParts3D attribution](tools/modeling/assets/NOTICE.md), [LZ4 terms](tools/medical-sdk/LZ4-LICENSE) and bundled third-party notices with redistributions. Source code is MIT licensed.
+The build produces MedicalSDK.zip. The packager checks each uncompressed member for local build paths. Sign the module before creating release assets. A fresh build can differ. Keep [BodyParts3D attribution](tools/modeling/assets/NOTICE.md), [LZ4 terms](tools/medical-sdk/LZ4-LICENSE) and bundled third-party notices with redistributions. Source code is MIT licensed.

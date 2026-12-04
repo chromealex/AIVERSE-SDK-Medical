@@ -7,7 +7,7 @@
 
 AIVERSE Studio에서 장기를 3D로 살펴보고 합성 볼륨 데이터를 분할하며 동작을 비교하고 환자 면담을 연습할 수 있습니다. 교육 및 시뮬레이션 전용입니다. 임상 결정에 사용하지 마세요.
 
-**[↓ 다운로드 · v1.5.2 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.2/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2) · [카탈로그](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
+**[↓ 다운로드 · v1.5.3 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.3) · [카탈로그](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
 
 ## 설치
 

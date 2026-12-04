@@ -7,7 +7,7 @@
 
 Explorez les organes en 3D, segmentez des volumes synthétiques, comparez des mouvements et simulez des entretiens avec un patient dans AIVERSE Studio. Réservé à la formation et à la simulation. Ne pas utiliser pour des décisions cliniques.
 
-**[↓ Télécharger · v1.5.2 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.2/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2) · [Catalogue](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
+**[↓ Télécharger · v1.5.3 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.3) · [Catalogue](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
 
 ## Installation
 

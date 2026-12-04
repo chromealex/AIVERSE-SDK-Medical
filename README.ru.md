@@ -7,7 +7,7 @@
 
 В AIVERSE Studio можно изучать органы в 3D, выделять области в синтетических объёмных данных, сравнивать движения и тренироваться вести беседу с пациентом. Плагин предназначен для обучения и симуляции. Не используйте его для клинических решений.
 
-**[↓ Скачать · v1.5.2 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.2/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2) · [Каталог](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
+**[↓ Скачать · v1.5.3 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.3) · [Каталог](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
 
 ## Установка
 

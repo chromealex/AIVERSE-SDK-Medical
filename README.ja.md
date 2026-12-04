@@ -7,7 +7,7 @@
 
 AIVERSE Studio で臓器を 3D 表示し、合成ボリュームデータの領域分割、動作の比較、患者との対話練習ができます。教育とシミュレーション専用です。臨床判断には使用しないでください。
 
-**[↓ ダウンロード · v1.5.2 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.2/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2) · [カタログ](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
+**[↓ ダウンロード · v1.5.3 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.3) · [カタログ](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
 
 ## インストール
 

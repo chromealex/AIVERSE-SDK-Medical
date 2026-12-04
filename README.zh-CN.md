@@ -7,7 +7,7 @@
 
 在 AIVERSE Studio 中查看三维器官、分割合成体数据、比较动作并练习患者访谈。仅供教学与模拟使用，请勿用于临床决策。
 
-**[↓ 下载 · v1.5.2 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.2/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2) · [目录](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
+**[↓ 下载 · v1.5.3 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.3/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.3) · [目录](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
 
 ## 安装
 
