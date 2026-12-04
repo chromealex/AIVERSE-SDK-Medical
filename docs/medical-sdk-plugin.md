@@ -49,7 +49,7 @@
 Обычная сборка использует AIVERSE_BUILD_MEDICAL_SDK=OFF. Включение параметра создаёт отдельную цель и не устанавливает пакет.
 
 1. В рабочей копии Studio Web с установленными зависимостями выполните `npm run build:medical`. Результат medical-dist содержит panel.js и panel.css. Стандартная команда `npm run build` создаёт только базовую Studio.
-2. Для сборки поставщика задайте CMake `-DAIVERSE_BUILD_MEDICAL_SDK=ON -DAIVERSE_MEDICAL_WEB_DIST=/absolute/path/to/medical-dist`. Используйте нативную архитектуру хоста и Python. Соберите цель medical_sdk_package. Архив MedicalSDK.zip появится в каталоге сборки. На Mac используйте дерево сборки и рабочую копию Web на KINGSTON.
+2. Для сборки поставщика задайте CMake `-DAIVERSE_BUILD_MEDICAL_SDK=ON -DAIVERSE_MEDICAL_WEB_DIST=/absolute/path/to/medical-dist`. Используйте нативную архитектуру хоста и Python. Соберите цель medical_sdk_package. Архив MedicalSDK.zip появится в каталоге сборки. Пути к исходникам и каталогу сборки задайте через переменные ENGINE и OUT.
 3. Соберите aiversemcp и запустите CTest с фильтром `^(medical_plugin_lifecycle|anatomy_atlas_mcp|medical_viewer_mcp)$`. Временная установка этих тестов не затрагивает пользовательскую. В нативном хосте проверьте apps/studio-web/tests/medicalPlugin.tsx с пакетом и без него.
 
 Модуль использует точку входа aiverseMedicalV1 и синхронный обмен JSON. Ссылки на Workspace, объекты C++ и владение памятью не передаются между модулем и процессом. Панели получают существующий мост конкретного окна Studio. Изменения выполняют общие операции Workspace.

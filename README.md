@@ -1,27 +1,39 @@
-# AIVERSE Medical SDK
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/on-dark.svg">
+  <img src="docs/brand/on-light.svg" width="540" alt="Medical SDK for AIVERSE ENGINE">
+</picture>
 
-Optional Studio plugin for synthetic training, anatomy, volumetric data, motion, rehabilitation, virtual patients and Hospital Lab. For simulation and education only. No clinical use.
+**English** · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
 
-[Medical SDK 1.5.2](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2) · [Installation](docs/medical-sdk-plugin.md) · [Catalog](https://github.com/chromealex/AIVERSE-PACKAGES) · [Hospital SDK](https://github.com/chromealex/AIVERSE-SDK-Hospital)
+Explore organs in 3D, segment synthetic volumes, compare movements and rehearse a patient interview in AIVERSE Studio. For education and simulation only. Do not use for clinical decisions.
 
-The binary targets macOS on Apple Silicon. It is ad hoc signed and not notarized. Use a compatible Studio build. Older managers use the original AIVERSE release. The separate character libraries are optional.
+**[↓ Download · v1.5.2 · macOS arm64](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/download/v1.5.2/MedicalSDK-macOS-arm64.zip)** · [GitHub Releases](https://github.com/chromealex/AIVERSE-SDK-Medical/releases/tag/v1.5.2) · [Catalog](https://github.com/chromealex/AIVERSE-PACKAGES/tree/main/plugins)
 
-## Build with AIVERSE
+## Install
 
-This repository owns the module, Studio panel, packaging, anatomical assets and SDK tests. The engine owns Studio, the loader, plugin manager, ECS, rendering and shared APIs. [Ownership rules](AGENTS.md). The initial split uses the host revision in [engine.lock.json](engine.lock.json) because the public main branch at extraction lacks the plugin host. The preparation step exports that exact revision to a new folder, replaces SDK sources and injects the SDK CMake targets. It leaves both checkouts unchanged.
+In a compatible build of Studio, open **Window → Plugin Manager**, select **Medical SDK** and click **Download and install**. Restart Studio and MCP. For a manual installation, unpack the ZIP and run `python3 package.py install` with Studio and MCP closed.
 
-Run from the repository root with Python 3.12, CMake, Xcode command line tools, Node 22 and Homebrew LZ4. Set ENGINE to an AIVERSE clone containing the locked commit. On the development Mac use a fresh directory on KINGSTON.
+Apple Silicon only. Ad hoc signed, not notarized. Python 3.9 or later.
 
-```sh
-export ENGINE=/Volumes/KINGSTON/aiverse-worktrees/feature/medical_sdk
-export OUT=/Volumes/KINGSTON/AIVERSE-builds/medical-standalone
-mkdir -p "$OUT/tmp"
-export TMPDIR="$OUT/tmp/" npm_config_cache="$OUT/npm" CLANG_MODULE_CACHE_PATH="$OUT/modules"
-python3 prepare.py "$ENGINE" "$OUT/src"
-(cd "$OUT/src/apps/studio-web" && npm install && npm run build:medical && npm run test:human)
-cmake -S "$OUT/src" -B "$OUT/build" -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_BUILD_TYPE=Debug -DAIVERSE_BUILD_MEDICAL_SDK=ON -DAIVERSE_BUILD_TESTS=ON
-cmake --build "$OUT/build" --target medical_sdk_package aiverse_hospital_test --parallel 6
-ctest --test-dir "$OUT/build" -R '^medical_hospital$' --output-on-failure
-```
+## Screenshots
 
-The build produces MedicalSDK.zip. The published 1.5.2 archive preserves the original signed module. A fresh build can differ. Keep [BodyParts3D attribution](tools/modeling/assets/NOTICE.md), [LZ4 terms](tools/medical-sdk/LZ4-LICENSE) and bundled third-party notices with redistributions. Source code is MIT licensed.
+| Anatomy Atlas | Medical Viewer |
+| --- | --- |
+| [![Internal organs](docs/screenshots/anatomy-atlas.png)](docs/screenshots/anatomy-atlas.png) | [![Volume segmentation](docs/screenshots/medical-viewer.png)](docs/screenshots/medical-viewer.png) |
+| Internal organs | Volume segmentation |
+
+| Rehab Lab | Soft Body Lab |
+| --- | --- |
+| [![Movement comparison](docs/screenshots/rehab-lab.png)](docs/screenshots/rehab-lab.png) | [![Tissue deformation](docs/screenshots/soft-body-lab.png)](docs/screenshots/soft-body-lab.png) |
+| Movement comparison | Tissue deformation |
+
+| Virtual Patient | Hospital Lab |
+| --- | --- |
+| [![Interview branches](docs/screenshots/virtual-patient.png)](docs/screenshots/virtual-patient.png) | [![Patient flow](docs/screenshots/hospital-lab.png)](docs/screenshots/hospital-lab.png) |
+| Interview branches | Patient flow |
+
+[BodyParts3D © The Database Center for Life Science · CC BY 4.0](tools/modeling/assets/NOTICE.md)
+
+## Documentation
+
+[Build from source · EN](BUILD.md) · [Medical SDK · RU](docs/medical-sdk-plugin.md) · [Hospital SDK](https://github.com/chromealex/AIVERSE-SDK-Hospital) · [AIVERSE](https://github.com/chromealex/AIVERSE) · [MIT](LICENSE)
