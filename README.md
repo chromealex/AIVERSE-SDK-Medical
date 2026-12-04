@@ -19,7 +19,7 @@ mkdir -p "$OUT/tmp"
 export TMPDIR="$OUT/tmp/" npm_config_cache="$OUT/npm" CLANG_MODULE_CACHE_PATH="$OUT/modules"
 python3 prepare.py "$ENGINE" "$OUT/src"
 (cd "$OUT/src/apps/studio-web" && npm install && npm run build:medical && npm run test:human)
-cmake -S "$OUT/src" -B "$OUT/build" -DCMAKE_BUILD_TYPE=Debug -DAIVERSE_BUILD_MEDICAL_SDK=ON -DAIVERSE_BUILD_TESTS=ON
+cmake -S "$OUT/src" -B "$OUT/build" -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_BUILD_TYPE=Debug -DAIVERSE_BUILD_MEDICAL_SDK=ON -DAIVERSE_BUILD_TESTS=ON
 cmake --build "$OUT/build" --target medical_sdk_package aiverse_hospital_test --parallel 6
 ctest --test-dir "$OUT/build" -R '^medical_hospital$' --output-on-failure
 ```
