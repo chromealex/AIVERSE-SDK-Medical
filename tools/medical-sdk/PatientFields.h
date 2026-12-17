@@ -1,6 +1,6 @@
 #pragma once
 #include "Patient.h"
-#include "tools/modeling/Modeling.h"
+#include "aiverselib/modeling/Modeling.h"
 #include <cmath>
 namespace aiverse::medical::fields {
 using modeling::require;

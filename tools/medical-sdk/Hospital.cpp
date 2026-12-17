@@ -50,15 +50,19 @@ namespace {
 // Each cell represents a clear four-metre room. A passage is a symmetric
 // NavMesh link only after filtering its mobility envelope and closures.
 // Stairs and lifts stay explicit actions in the building graph.
-struct FloorSource final:nav::Source {
+struct FloorSource final
+#if defined(AIVERSE_MEDICAL_NAV_SOURCE_BASE)
+    : nav::Source
+#endif
+{
     std::map<std::pair<int,int>,std::vector<int>> floors;
     std::set<std::pair<int,int>> links;
     static int key(int x,int z,int level){return (level*32+z)*32+x;}
-    void spans(int32_t x,int32_t z,std::vector<nav::Span>& out)const override{
+    void spans(int32_t x,int32_t z,std::vector<nav::Span>& out)const {
         auto it=floors.find({x,z});
         if(it!=floors.end())for(int f:it->second)out.push_back({Fixed::fromRatio(f*7,2),0});
     }
-    bool link(int32_t x,int32_t z,uint32_t i,int32_t u,int32_t v,uint32_t j)const override{
+    bool link(int32_t x,int32_t z,uint32_t i,int32_t u,int32_t v,uint32_t j)const {
         int a=key(x,z,floors.at({x,z}).at(i)),b=key(u,v,floors.at({u,v}).at(j));
         return links.contains(std::minmax(a,b));
     }

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/chromealex/AIVERSE-SDK-HumanCreator.git",
+  "revision": "fb56b0fb8169cc003d9cc8253078861c90cefc8e",
+  "files": {
+    "LICENSE": "f81dc29c11385bdc112135c232425ce11f80b7d4b3379f33066e0e2378bd2b54",
+    "src/web/panels/CharacterViewport.tsx": "bfa2faa12ddc211fbfbad1e39b022a7bd11b12e66ceff77eaf856a9cf4549295",
+    "src/web/panels/humanCreatorSchema.ts": "74b3975be132ad0cb04b822d8a02f9c176a3cc51be8c381816859514ea92c064",
+    "src/web/panels/referenceStore.ts": "0440b0bd1cb1eb33a2cc6097950374ab6cb82ea4d63d9f94b71a14dc9b597bc1",
+    "src/web/panels/sculptBrushStore.ts": "278d8e491f05b1307f51f5837d1f4cb11f99027aae67befec966cc8dfd812330"
+  }
+}

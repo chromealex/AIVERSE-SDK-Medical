@@ -11,7 +11,7 @@ import zipfile
 
 ID = "medical-sdk"
 ABI = "aiverse-medical-1"
-VERSION = "1.5.3"
+VERSION = "1.5.4"
 TARGET = platform.system().lower() + "-" + platform.machine().lower()
 FILES = {"medical.module": 256 << 20, "panel.js": 4 << 20, "panel.css": 1 << 20, "NOTICE.md": 65536}
 
@@ -57,12 +57,27 @@ def check_portable(data, member):
                 raise ValueError("Local path in " + member + ". Rebuild with compiler prefix maps.")
 
 
+def module_target(module):
+    """CMake may run Python under Rosetta while linking an arm64 module."""
+    if platform.system() != "Darwin":
+        return TARGET
+    with module.open("rb") as stream:
+        header = stream.read(8)
+    if header[:4] == bytes.fromhex("cffaedfe"):
+        cpu = int.from_bytes(header[4:], "little")
+        if cpu in (0x01000007, 0x0100000C):
+            return "darwin-arm64" if cpu == 0x0100000C else "darwin-x86_64"
+    raise ValueError("Build a single-architecture arm64 or x86_64 Mach-O module")
+
+
 def build(module, web, output):
+    target = module_target(module)
     files = {"medical.module": module, "panel.js": web / "panel.js", "panel.css": web / "panel.css",
              "NOTICE.md": Path(__file__).resolve().parents[1] / "modeling/assets/NOTICE.md"}
     notice = files["NOTICE.md"].read_bytes() + b"\n\n## Box3D\n\n" + (
         Path(__file__).resolve().parents[2] / "third_party/box3d/LICENSE").read_bytes() + b"\n\n## LZ4\n\n" + (Path(__file__).with_name("LZ4-LICENSE")).read_bytes()
-    info = dict(id=ID, abi=ABI, target=TARGET, version=VERSION,
+    notice += b"\n\n## Human Creator\n\n" + Path(__file__).with_name("HUMAN-CREATOR-LICENSE").read_bytes()
+    info = dict(id=ID, abi=ABI, target=target, version=VERSION,
                 files={key: digest(notice if key == "NOTICE.md" else path.read_bytes()) for key, path in files.items()})
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
@@ -73,7 +88,7 @@ def build(module, web, output):
                 archive.write(file, ID + "/" + name)
         archive.writestr(ID + "/plugin.json", json.dumps(info, indent=2))
         archive.write(__file__, "package.py")
-        archive.writestr("README.txt", "AIVERSE Medical SDK " + TARGET +
+        archive.writestr("README.txt", "AIVERSE Medical SDK " + target +
                          "\nQuit Studio and MCP. Run python3 package.py install here. Restart Studio.\n"
                          "Use python3 package.py status or python3 package.py remove.\n"
                          "Install only from a trusted source. This package contains native code.\n")
@@ -91,7 +106,7 @@ def build(module, web, output):
         raise
     checksum = digest(output.read_bytes())
     item = dict(version=VERSION, archive=output.name, size=output.stat().st_size, sha256=checksum)
-    catalog = dict(id=ID, abi=ABI, builds={TARGET: item})
+    catalog = dict(id=ID, abi=ABI, builds={target: item})
     output.with_suffix(".catalog.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
     print(output.name, checksum)
 

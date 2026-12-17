@@ -1,5 +1,5 @@
 #pragma once
-#include "Modeling.h"
+#include "aiverselib/modeling/Modeling.h"
 #include "engine/pack/Volume.h"
 
 namespace aiverse::modeling::imaging {

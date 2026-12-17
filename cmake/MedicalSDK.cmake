@@ -11,6 +11,21 @@ if(AIVERSE_BUILD_MEDICAL_SDK AND TARGET aiverse_editor_core)
         tools/medical-sdk/Patient.cpp tools/medical-sdk/PatientSignals.cpp
         tools/medical-sdk/Hospital.cpp tools/medical-sdk/HospitalExample.cpp
         tools/medical-sdk/FacilityFlow.cpp tools/medical-sdk/SimulationLab.cpp tools/medical-sdk/Synthetic.cpp)
+    # The pinned host takes a virtual nav::Source. Newer 5.0 hosts use
+    # a concept and borrow the concrete floor adapter directly.
+    include(CheckCXXSourceCompiles)
+    include(CMakePushCheckState)
+    cmake_push_check_state(RESET)
+    set(CMAKE_REQUIRED_INCLUDES "${CMAKE_CURRENT_SOURCE_DIR}")
+    check_cxx_source_compiles([=[
+        #include "engine/nav/NavMesh.h"
+        int main() { return sizeof(aiverse::nav::Source*) == 0; }
+    ]=] AIVERSE_MEDICAL_NAV_SOURCE_BASE)
+    cmake_pop_check_state()
+    if(AIVERSE_MEDICAL_NAV_SOURCE_BASE)
+        set_property(SOURCE tools/medical-sdk/Hospital.cpp APPEND PROPERTY
+            COMPILE_DEFINITIONS AIVERSE_MEDICAL_NAV_SOURCE_BASE)
+    endif()
     target_link_libraries(aiverse_medical_core PRIVATE AIVERSE::lib_navmesh AIVERSE::lib_reservations)
     target_link_libraries(aiverse_medical_core PRIVATE AIVERSE::lib_narrative_graphs AIVERSE::lib_lip_sync)
     target_link_libraries(aiverse_medical_core PRIVATE AIVERSE::vivid_human AIVERSE::MotionWeave AIVERSE::cloth box3d::box3d)

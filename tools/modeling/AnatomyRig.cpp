@@ -1,5 +1,5 @@
 #include "AnatomyRig.h"
-#include "Inspector.h"
+#include "aiverselib/modeling/Inspector.h"
 #include "engine/animation/MotionWeave.h"
 #include <cmath>
 

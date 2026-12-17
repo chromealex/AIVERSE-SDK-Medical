@@ -1,5 +1,5 @@
 #include "Anatomy.h"
-#include "Inspector.h"
+#include "aiverselib/modeling/Inspector.h"
 #include <algorithm>
 #include <cmath>
 
