@@ -2,7 +2,11 @@
 #include "PatientFields.h"
 #include "engine/core/ECS.h"
 #include "engine/core/Random.h"
+#if __has_include("engine/toolkit/Reservations.h")
+#include "engine/toolkit/Reservations.h"
+#else
 #include "engine/systems/Reservations.h"
+#endif
 #include "engine/world/WorldProcesses.h"
 #include <algorithm>
 #include <set>

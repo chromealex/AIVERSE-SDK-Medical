@@ -1,7 +1,11 @@
 #include "Facility.h"
 #include "PatientFields.h"
 #include "engine/nav/NavMesh.h"
+#if __has_include("engine/toolkit/BuildingCirculationRuntime.h")
+#include "engine/toolkit/BuildingCirculationRuntime.h"
+#else
 #include "engine/systems/BuildingCirculationRuntime.h"
+#endif
 #include <set>
 #include <stdexcept>
 #include <tuple>
